@@ -2,7 +2,6 @@
 /build/
 /dist/
 /release/
-*.bar
 *.o
 *.obj
 *.qm

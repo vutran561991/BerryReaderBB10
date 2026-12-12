@@ -156,21 +156,15 @@ Community feedback, bug reports and suggestions are always welcome.
 
 ## Download & Installation
 
-A prebuilt BAR is available in the [`release/`](release/) directory.
+A prebuilt BAR (`BerryReader-<version>-release.bar`) is attached to the [latest GitHub release](https://github.com/vutran561991/BerryReaderBB10/releases/latest). After downloading, check the file against the `SHA256SUMS` file attached to the same release.
 
 | Property | Details |
 | --- | --- |
-| File | `BerryReader-1.0.0-release.bar` |
-| Version | 1.0.0 |
 | Architecture | ARMv7 (armle-v7) |
 | Build | Release |
 | Developer tools | Excluded |
 | Signing | Unsigned |
 | Packaging mode | Development mode |
-
-**SHA-256**
-
-`6df2276bbfb06b1bb0465daacb8677fe09c89c2a7348df02e38cdf2456822f7e`
 
 ### Installation Notes
 
@@ -281,7 +275,6 @@ See [tests/README.md](tests/README.md) for more information.
 | `third_party/` | Vendored third-party libraries |
 | `scripts/` | SDK setup, build, packaging and validation scripts |
 | `tests/` | Host unit tests and QML validation cases |
-| `release/` | Prebuilt release BAR |
 | `docs/` | Technical documentation |
 | `BerryReader.pro` | qmake project configuration |
 | `bar-descriptor.xml` | BlackBerry application descriptor |

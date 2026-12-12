@@ -120,10 +120,22 @@ passwords (`*.p12`, `*.csj` and `.env` are git-ignored).
 Permissions requested: `access_shared` (books in Documents and on the SD card, log files) and
 `access_internet` (only for the opt-in Open Library lookup).
 
-## Updating the prebuilt BAR in `release/`
+## Publishing a release BAR
+
+The prebuilt BAR is attached to a GitHub release, never committed to the repository (`/build/`
+is git-ignored). Build it, then rename and hash it inside `build/`:
 
 ```sh
 BR_BUILD=release sh scripts/build-win.sh
-cp build/com.berryreader.app-release.bar release/BerryReader-<version>-release.bar
-(cd release && sha256sum *.bar > SHA256SUMS)
+cp build/com.berryreader.app-release.bar build/BerryReader-<version>-release.bar
+(cd build && sha256sum BerryReader-<version>-release.bar > SHA256SUMS)
+```
+
+Create the release with the BAR and the checksum file as assets (GitHub CLI, or attach both files
+on the release page). The README links to the latest release and holds no version or hash, so it
+needs no change per release:
+
+```sh
+gh release create v<version> build/BerryReader-<version>-release.bar build/SHA256SUMS \
+    --title "BerryReader <version>" --notes "Unsigned development-mode release BAR (ARMv7)."
 ```
