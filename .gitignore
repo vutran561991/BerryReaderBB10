@@ -1,0 +1,48 @@
+# Build outputs
+/build/
+/dist/
+/release/
+*.bar
+*.o
+*.obj
+*.qm
+Makefile
+
+# BlackBerry signing keys and certificates
+*.p12
+*.csj
+*.csk
+*.pem
+*.key
+*.pfx
+debugtoken.bar
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE settings
+.vscode/
+.idea/
+.vs/
+*.user
+*.user.*
+*.pro.user
+.settings/
+.project
+.cproject
+
+# Generated assets
+/assets/.assets.index
+
+# Logs and local databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

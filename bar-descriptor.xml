@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<qnx xmlns="http://www.qnx.com/schemas/application/1.0">
+    <id>com.berryreader.app</id>
+    <name>BerryReader</name>
+    <versionNumber>1.0.0</versionNumber>
+    <buildId>1</buildId>
+    <description>Offline ebook reader prototype</description>
+    <!-- Must match the developer name of the signing certificate / debug token when signed. -->
+    <author>BerryReader</author>
+
+    <icon>
+        <image>assets/icon.png</image>
+    </icon>
+
+    <initialWindow>
+        <autoOrients>true</autoOrients>
+        <systemChrome>none</systemChrome>
+    </initialWindow>
+
+    <!-- Lets other apps (file manager, browser, mail) open .epub and .txt files with BerryReader.
+         The app receives the request through bb::system::InvokeManager and imports
+         the file like one chosen in the picker. No extra permission is needed to receive it. -->
+    <invoke-target id="com.berryreader.app.open">
+        <invoke-target-name>BerryReader</invoke-target-name>
+        <invoke-target-type>application</invoke-target-type>
+        <icon>
+            <image>assets/icon.png</image>
+        </icon>
+        <filter>
+            <action>bb.action.OPEN</action>
+            <mime-type>application/epub+zip</mime-type>
+            <mime-type>text/plain</mime-type>
+            <property var="uris" value="file://"/>
+        </filter>
+    </invoke-target>
+
+    <!-- Release ARMv7 build (no developer tools): BR_BUILD=release sh scripts/build-win.sh. -->
+    <configuration name="Device-Release">
+        <entryPointType>Qnx/Cascades</entryPointType>
+        <platformArchitecture>armle-v7</platformArchitecture>
+        <asset path="build/arm-release/o.le-v7/BerryReader.so" entry="true" type="Qnx/Elf">BerryReader.so</asset>
+        <asset path="build/libmobi/libmobi.so" type="Qnx/Elf">lib/libmobi.so</asset>
+    </configuration>
+
+    <!-- Debug ARMv7 binary written by scripts/build-win.sh (qmake). -->
+    <configuration name="Device-Debug">
+        <platformArchitecture>armle-v7</platformArchitecture>
+        <asset path="build/arm/o.le-v7-g/BerryReader" entry="true" type="Qnx/Elf">BerryReader</asset>
+        <!-- libmobi 0.12 (LGPL-3.0-or-later), built by scripts/build-libmobi.sh. A separate
+             shared library in app/native/lib, found through LD_LIBRARY_PATH below, so it can be
+             replaced by a compatible build (THIRD_PARTY.md, licences/libmobi/NOTICE.txt). -->
+        <asset path="build/libmobi/libmobi.so" type="Qnx/Elf">lib/libmobi.so</asset>
+        <!-- Developer tools page: debug configuration only, so a release BAR never contains it. -->
+        <asset path="devtools/DevToolsPage.qml">assets/DevToolsPage.qml</asset>
+    </configuration>
+
+    <asset path="assets">assets</asset>
+    <!-- Licence texts for libmobi, as the LGPL requires: the LGPL itself, the GPL it builds on,
+         and BerryReader's notice (copyright, source, how to replace lib/libmobi.so). -->
+    <asset path="third_party/libmobi/COPYING">licences/libmobi/COPYING</asset>
+    <asset path="third_party/libmobi-build/GPL-3.0.txt">licences/libmobi/GPL-3.0.txt</asset>
+    <asset path="third_party/libmobi-build/NOTICE.txt">licences/libmobi/NOTICE.txt</asset>
+    <!-- HarfBuzz 2.7.4 (MIT), linked statically into the app: its copyright and licence. -->
+    <asset path="third_party/harfbuzz/COPYING">licences/harfbuzz/COPYING</asset>
+    <!-- Compiled translations (lrelease in scripts/build-win.sh); loaded from app/native/qm. -->
+    <asset path="build/qm" dest="qm">
+        <include name="*.qm"/>
+    </asset>
+
+    <permission system="true">run_native</permission>
+    <!-- Needed to write debug logs and screenshots to shared/documents/BerryReader. -->
+    <permission>access_shared</permission>
+    <!-- Needed for the opt-in Open Library lookup: HTTPS to openlibrary.org and
+         covers.openlibrary.org only, and only after the user turned it on in Settings and started a
+         lookup for a book. The app sends nothing else (no telemetry, no account, no backend). -->
+    <permission>access_internet</permission>
+    <env var="LD_LIBRARY_PATH" value="app/native/lib:/usr/lib/qt4/lib"/>
+</qnx>

@@ -1,0 +1,24 @@
+libmobi in BerryReader
+======================
+
+BerryReader uses libmobi to read MOBI, PRC and AZW3 (KF8) ebooks without DRM.
+
+  Library:    libmobi 0.12
+  Copyright:  (c) 2014-2022 Bartek Fabiszewski
+  Licence:    GNU Lesser General Public License, version 3 or (at your option) any later
+              version (LGPL-3.0-or-later). The LGPL text is in COPYING next to this file; it
+              builds on the GNU General Public License version 3, in GPL-3.0.txt.
+  Project:    https://github.com/bfabiszewski/libmobi
+  Source:     https://github.com/bfabiszewski/libmobi/releases/download/v0.12/libmobi-0.12.tar.gz
+              SHA-256 9a6fb2c56b916f8fa8b15e0c71008d908109508c944ea1d297881d4e277bf7e7
+
+The library is used unmodified. It is built from a subset of the files in that release
+archive (encryption/DRM support left out) with BerryReader's own build rules and
+configuration header, and is installed as a separate shared library:
+
+  app/native/lib/libmobi.so
+
+The application finds it through LD_LIBRARY_PATH, so it can be replaced by another build
+of libmobi with a compatible interface (for example a newer libmobi release built with the
+same options). Repackaging the application with a replaced library requires re-signing the
+BAR file with your own BlackBerry signing keys or debug token.
